@@ -1,0 +1,1542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GourmetGlide | Premium Food Curation & Delivery</title>
+    <!-- Meta tags for SEO -->
+    <meta name="description" content="Experience Michelin-level gourmet food curation delivered directly to your doorstep. Order from premium kitchens with zero delay. Pure luxury culinary delivery.">
+    <meta name="keywords" content="gourmet food, luxury dining, michelin delivery, premium restaurants, organic kitchen, food ordering platform">
+    <!-- Google Fonts: Syne (headings) & Plus Jakarta Sans (body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Relative CSS Path inside css folder -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- ==========================================
+      PURE CSS INTERACTIVE STATES (Checkboxes & Radios)
+    =========================================== -->
+    <!-- Navigation Drawer Toggle (Mobile) -->
+    <input type="checkbox" id="menu-toggle-checkbox" class="css-state-toggle">
+    
+    <!-- Search Dropdown Overlay Toggle -->
+    <input type="checkbox" id="search-toggle-checkbox" class="css-state-toggle">
+
+    <!-- Shopping Cart Sidebar Toggle -->
+    <input type="checkbox" id="cart-toggle-checkbox" class="css-state-toggle">
+
+    <!-- Login/Signup Modal Toggle -->
+    <input type="checkbox" id="auth-toggle-checkbox" class="css-state-toggle">
+    
+    <!-- Authentication Mode Toggle (Login vs Sign Up) -->
+    <input type="checkbox" id="auth-mode-checkbox" class="css-state-toggle">
+
+    <!-- ==========================================
+      0. PRELOADER & SCREEN LOADER (Pure CSS animated)
+    =========================================== -->
+    <div class="preloader">
+        <div class="loader-content">
+            <div class="loader-logo">
+                <i class="fa-solid fa-hotel logo-icon animate-pulse"></i>
+                <span class="logo-text">Gourmet<span>Glide</span></span>
+            </div>
+            <div class="loader-bar">
+                <div class="loader-progress"></div>
+            </div>
+            <span class="loader-label">Curating your experience...</span>
+        </div>
+    </div>
+
+    <!-- ==========================================
+      1. NAVIGATION BAR
+    =========================================== -->
+    <header class="navbar">
+        <div class="nav-container">
+            <!-- Logo -->
+            <a href="#" class="logo">
+                <div class="logo-wrapper">
+                    <i class="fa-solid fa-plate-wheat logo-icon"></i>
+                </div>
+                <span class="logo-text">Gourmet<span>Glide</span></span>
+            </a>
+
+            <!-- Nav Links -->
+            <nav class="nav-menu">
+                <ul class="nav-list">
+                    <li><a href="#" class="nav-link">Home</a></li>
+                    <li><a href="#categories" class="nav-link">Categories</a></li>
+                    <li><a href="#restaurants" class="nav-link">Restaurants</a></li>
+                    <li><a href="#offers" class="nav-link">Offers</a></li>
+                    <li><a href="#why-choose-us" class="nav-link">About</a></li>
+                    <li><a href="#contact" class="nav-link">Contact</a></li>
+                </ul>
+            </nav>
+
+            <!-- Nav Actions -->
+            <div class="nav-actions">
+                <!-- Search Button (CSS Toggle Trigger) -->
+                <label for="search-toggle-checkbox" class="nav-action-btn search-trigger" aria-label="Open Search">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </label>
+
+                <!-- Cart Button (CSS Toggle Trigger) -->
+                <label for="cart-toggle-checkbox" class="nav-action-btn cart-trigger" aria-label="Open Cart">
+                    <i class="fa-solid fa-burger"></i>
+                    <span class="cart-badge">2</span>
+                </label>
+
+                <!-- User Session Buttons (CSS Toggle Trigger) -->
+                <label for="auth-toggle-checkbox" class="btn btn-outline login-btn">Log In</label>
+                <label for="auth-toggle-checkbox" class="btn btn-primary signup-btn">Sign Up</label>
+
+                <!-- Mobile Menu Toggle (CSS Toggle Trigger) -->
+                <label for="menu-toggle-checkbox" class="mobile-menu-toggle" aria-label="Toggle navigation menu">
+                    <i class="fa-solid fa-bars open-menu-icon"></i>
+                    <i class="fa-solid fa-xmark close-menu-icon"></i>
+                </label>
+            </div>
+        </div>
+
+        <!-- Search Bar Overlay (Toggled via CSS Checkbox) -->
+        <div class="search-overlay">
+            <div class="search-overlay-container">
+                <div class="search-input-wrapper">
+                    <i class="fa-solid fa-magnifying-glass search-input-icon"></i>
+                    <input type="text" id="global-search-input" placeholder="Search for luxury dishes, caviar, sushi, cafes, or master chefs...">
+                    <label for="search-toggle-checkbox" class="search-close-btn"><i class="fa-solid fa-xmark"></i></label>
+                </div>
+                <div class="search-suggestions">
+                    <a href="#restaurants" class="suggestion-tag">Sushi</a>
+                    <a href="#restaurants" class="suggestion-tag">Truffle</a>
+                    <a href="#restaurants" class="suggestion-tag">Caviar</a>
+                    <a href="#restaurants" class="suggestion-tag">Desserts</a>
+                    <a href="#restaurants" class="suggestion-tag">Champagne</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==========================================
+      2. HERO SECTION (Dark Luxury Cinematic)
+    =========================================== -->
+    <section class="hero-section" id="home">
+        <!-- Glowing gradient accent circles -->
+        <div class="hero-bg-glows">
+            <div class="glow-orb orb-1"></div>
+            <div class="glow-orb orb-2"></div>
+            <div class="glow-orb orb-3"></div>
+        </div>
+
+        <div class="hero-container container">
+            <!-- Hero Text Content -->
+            <div class="hero-content">
+                <span class="hero-badge">
+                    <i class="fa-solid fa-crown"></i> MICHELIN-RATED CUISINE DELIVERY
+                </span>
+                <h1 class="hero-title">
+                    Delicious Food <br>Delivered To Your <span class="gradient-text">Doorstep</span>
+                </h1>
+                <p class="hero-subtitle">
+                    Immerse yourself in fine dining. Get exquisite dishes crafted by culinary artisans, delivered in pristine condition within 20 minutes.
+                </p>
+
+                <!-- Location Search Block -->
+                <div class="search-location-box glass">
+                    <div class="input-group">
+                        <i class="fa-solid fa-location-crosshairs location-icon"></i>
+                        <input type="text" placeholder="Enter delivery location...">
+                    </div>
+                    <a href="#restaurants" class="btn btn-primary btn-search-food">
+                        Find Food <i class="fa-solid fa-chevron-right"></i>
+                    </a>
+                </div>
+
+                <!-- Download App Quick Links -->
+                <div class="hero-download-ctas">
+                    <span class="download-text">Experience on mobile:</span>
+                    <div class="download-buttons">
+                        <a href="#mobile-app" class="app-btn-mini">
+                            <i class="fa-brands fa-apple"></i> iOS App
+                        </a>
+                        <a href="#mobile-app" class="app-btn-mini">
+                            <i class="fa-brands fa-google-play"></i> Android
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Hero Visual Columns with Float Animations -->
+            <div class="hero-visual">
+                <div class="hero-image-wrapper">
+                    <!-- Main Large Hero Food Image -->
+                    <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=800&q=80" alt="Exquisite Gourmet Plate" class="hero-main-img">
+                    <div class="hero-img-glow"></div>
+                </div>
+
+                <!-- Floating Badge 1: Rating -->
+                <div class="floating-card badge-rating float-1 glass">
+                    <div class="badge-icon star-icon"><i class="fa-solid fa-award"></i></div>
+                    <div class="badge-info">
+                        <span class="badge-num">4.9 Rating</span>
+                        <span class="badge-label">Luxury Curation</span>
+                    </div>
+                </div>
+
+                <!-- Floating Badge 2: Delivery Speed -->
+                <div class="floating-card badge-speed float-2 glass">
+                    <div class="badge-icon speed-icon"><i class="fa-solid fa-truck-fast"></i></div>
+                    <div class="badge-info">
+                        <span class="badge-num">20 Mins</span>
+                        <span class="badge-label">Thermal Insulated</span>
+                    </div>
+                </div>
+
+                <!-- Floating Badge 3: Active Orders -->
+                <div class="floating-card badge-orders float-3 glass">
+                    <div class="pulse-indicator"></div>
+                    <div class="badge-info">
+                        <span class="badge-num">982 Live</span>
+                        <span class="badge-label">Gourmet Deliveries</span>
+                    </div>
+                </div>
+
+                <!-- Floating Miniature Dish Preview -->
+                <div class="floating-card dish-preview float-4 glass">
+                    <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=150&q=80" alt="Truffle Pizza Preview">
+                    <div class="preview-text">
+                        <h6>Truffle Pizza</h6>
+                        <span>Gold Leaf Sprinkles</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+      3. TRUST SECTION (Aesthetic stats)
+    =========================================== -->
+    <section class="trust-section">
+        <div class="trust-container container glass">
+            <div class="trust-grid">
+                <div class="trust-item">
+                    <h3 class="trust-count">50K+</h3>
+                    <span class="trust-label">Happy Connoisseurs</span>
+                </div>
+                <div class="trust-divider"></div>
+                <div class="trust-item">
+                    <h3 class="trust-count">2000+</h3>
+                    <span class="trust-label">Elite Kitchens</span>
+                </div>
+                <div class="trust-divider"></div>
+                <div class="trust-item">
+                    <h3 class="trust-count">1 Million+</h3>
+                    <span class="trust-label">Delivered Orders</span>
+                </div>
+                <div class="trust-divider"></div>
+                <div class="trust-item">
+                    <h3 class="trust-count-rating">4.9 <i class="fa-solid fa-star gold-star"></i></h3>
+                    <span class="trust-label">Overall Experience</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+      4. FOOD CATEGORIES (Slider)
+    =========================================== -->
+    <section class="categories-section section-padding" id="categories">
+        <div class="container">
+            <div class="section-header">
+                <div>
+                    <span class="section-tagline">CURATED SELECTIONS</span>
+                    <h2 class="section-title">Explore by culinary category</h2>
+                </div>
+                <!-- Slider Nav (CSS Snap scroll helper) -->
+                <div class="slider-controls">
+                    <a href="#cat-item-1" class="slider-btn"><i class="fa-solid fa-chevron-left"></i></a>
+                    <a href="#cat-item-8" class="slider-btn"><i class="fa-solid fa-chevron-right"></i></a>
+                </div>
+            </div>
+
+            <!-- Categories Slider Track -->
+            <div class="categories-slider-wrapper">
+                <div class="categories-slider">
+                    <!-- Category 1: Pizza -->
+                    <div class="category-card" id="cat-item-1">
+                        <div class="category-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=250&q=80" alt="Pizza">
+                            <div class="category-overlay"></div>
+                        </div>
+                        <h4 class="category-name">Pizza</h4>
+                    </div>
+
+                    <!-- Category 2: Burger -->
+                    <div class="category-card">
+                        <div class="category-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=250&q=80" alt="Burger">
+                            <div class="category-overlay"></div>
+                        </div>
+                        <h4 class="category-name">Burger</h4>
+                    </div>
+
+                    <!-- Category 3: Biryani -->
+                    <div class="category-card">
+                        <div class="category-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=250&q=80" alt="Biryani">
+                            <div class="category-overlay"></div>
+                        </div>
+                        <h4 class="category-name">Biryani</h4>
+                    </div>
+
+                    <!-- Category 4: South Indian -->
+                    <div class="category-card">
+                        <div class="category-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1668236543090-82eba5ee5976?auto=format&fit=crop&w=250&q=80" alt="South Indian">
+                            <div class="category-overlay"></div>
+                        </div>
+                        <h4 class="category-name">South Indian</h4>
+                    </div>
+
+                    <!-- Category 5: Chinese -->
+                    <div class="category-card">
+                        <div class="category-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1585032226651-759b368d7246?auto=format&fit=crop&w=250&q=80" alt="Chinese">
+                            <div class="category-overlay"></div>
+                        </div>
+                        <h4 class="category-name">Chinese</h4>
+                    </div>
+
+                    <!-- Category 6: Desserts -->
+                    <div class="category-card">
+                        <div class="category-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=250&q=80" alt="Desserts">
+                            <div class="category-overlay"></div>
+                        </div>
+                        <h4 class="category-name">Desserts</h4>
+                    </div>
+
+                    <!-- Category 7: Drinks -->
+                    <div class="category-card">
+                        <div class="category-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1497534446932-c925b458314e?auto=format&fit=crop&w=250&q=80" alt="Drinks">
+                            <div class="category-overlay"></div>
+                        </div>
+                        <h4 class="category-name">Drinks</h4>
+                    </div>
+
+                    <!-- Category 8: Healthy Food -->
+                    <div class="category-card" id="cat-item-8">
+                        <div class="category-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=250&q=80" alt="Healthy Food">
+                            <div class="category-overlay"></div>
+                        </div>
+                        <h4 class="category-name">Healthy Food</h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+      5. FEATURED RESTAURANTS (12 grid items)
+    =========================================== -->
+    <section class="restaurants-section section-padding" id="restaurants">
+        <div class="container">
+            <div class="section-header">
+                <div>
+                    <span class="section-tagline">MICHELIN PARTNERS</span>
+                    <h2 class="section-title">Acclaimed kitchens near you</h2>
+                </div>
+            </div>
+
+            <!-- Restaurants Grid -->
+            <div class="restaurants-grid">
+                <!-- Restaurant Card 1 -->
+                <div class="restaurant-card">
+                    <!-- Pure CSS Favorite Trigger -->
+                    <input type="checkbox" id="fav-rest-1" class="fav-state-checkbox">
+                    
+                    <div class="rest-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=400&q=80" alt="The Pizza Artisan">
+                        <div class="rest-discount-badge">50% OFF up to $15</div>
+                        <label for="fav-rest-1" class="favorite-toggle" aria-label="Save Restaurant"><i class="fa-regular fa-heart"></i></label>
+                    </div>
+                    <div class="rest-details">
+                        <span class="cuisine-list">Italian • Pizzas • Truffles</span>
+                        <h3 class="restaurant-name">The Pizza Artisan</h3>
+                        <div class="rest-stats-row">
+                            <span class="stat-badge stat-rating"><i class="fa-solid fa-award"></i> 4.8</span>
+                            <span class="stat-badge stat-time"><i class="fa-regular fa-clock"></i> 20 mins</span>
+                            <span class="stat-badge stat-distance"><i class="fa-solid fa-location-dot"></i> 1.2 km</span>
+                        </div>
+                        <div class="price-action-row">
+                            <span class="price-for-two">$45 for two</span>
+                            <!-- Pure CSS Add-To-Cart toggle mock using a checkbox -->
+                            <div class="cart-action-mock">
+                                <input type="checkbox" id="cart-add-r1" class="cart-state-checkbox">
+                                <label for="cart-add-r1" class="btn-add-cart add-label">Add to Cart</label>
+                                <div class="quantity-control-card qty-label">
+                                    <label for="cart-add-r1" class="qty-btn">-</label>
+                                    <span>1</span>
+                                    <span class="qty-btn">+</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Restaurant Card 2 -->
+                <div class="restaurant-card">
+                    <input type="checkbox" id="fav-rest-2" class="fav-state-checkbox">
+                    <div class="rest-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=400&q=80" alt="Burger Craft Co.">
+                        <div class="rest-discount-badge">Free Delivery</div>
+                        <label for="fav-rest-2" class="favorite-toggle" aria-label="Save Restaurant"><i class="fa-regular fa-heart"></i></label>
+                    </div>
+                    <div class="rest-details">
+                        <span class="cuisine-list">American • Wagyu Burgers</span>
+                        <h3 class="restaurant-name">Burger Craft Co.</h3>
+                        <div class="rest-stats-row">
+                            <span class="stat-badge stat-rating"><i class="fa-solid fa-award"></i> 4.6</span>
+                            <span class="stat-badge stat-time"><i class="fa-regular fa-clock"></i> 18 mins</span>
+                            <span class="stat-badge stat-distance"><i class="fa-solid fa-location-dot"></i> 0.8 km</span>
+                        </div>
+                        <div class="price-action-row">
+                            <span class="price-for-two">$30 for two</span>
+                            <div class="cart-action-mock">
+                                <input type="checkbox" id="cart-add-r2" class="cart-state-checkbox">
+                                <label for="cart-add-r2" class="btn-add-cart add-label">Add to Cart</label>
+                                <div class="quantity-control-card qty-label">
+                                    <label for="cart-add-r2" class="qty-btn">-</label>
+                                    <span>1</span>
+                                    <span class="qty-btn">+</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Restaurant Card 3 -->
+                <div class="restaurant-card">
+                    <input type="checkbox" id="fav-rest-3" class="fav-state-checkbox">
+                    <div class="rest-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=400&q=80" alt="Royal Biryani House">
+                        <div class="rest-discount-badge">Buy 1 Get 1 Free</div>
+                        <label for="fav-rest-3" class="favorite-toggle" aria-label="Save Restaurant"><i class="fa-regular fa-heart"></i></label>
+                    </div>
+                    <div class="rest-details">
+                        <span class="cuisine-list">Indian • Royal Curation</span>
+                        <h3 class="restaurant-name">Royal Biryani House</h3>
+                        <div class="rest-stats-row">
+                            <span class="stat-badge stat-rating"><i class="fa-solid fa-award"></i> 4.9</span>
+                            <span class="stat-badge stat-time"><i class="fa-regular fa-clock"></i> 25 mins</span>
+                            <span class="stat-badge stat-distance"><i class="fa-solid fa-location-dot"></i> 2.1 km</span>
+                        </div>
+                        <div class="price-action-row">
+                            <span class="price-for-two">$55 for two</span>
+                            <div class="cart-action-mock">
+                                <input type="checkbox" id="cart-add-r3" class="cart-state-checkbox">
+                                <label for="cart-add-r3" class="btn-add-cart add-label">Add to Cart</label>
+                                <div class="quantity-control-card qty-label">
+                                    <label for="cart-add-r3" class="qty-btn">-</label>
+                                    <span>1</span>
+                                    <span class="qty-btn">+</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Restaurant Card 4 -->
+                <div class="restaurant-card">
+                    <input type="checkbox" id="fav-rest-4" class="fav-state-checkbox">
+                    <div class="rest-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1585032226651-759b368d7246?auto=format&fit=crop&w=400&q=80" alt="Lotus Blossom Chinese">
+                        <div class="rest-discount-badge">20% OFF</div>
+                        <label for="fav-rest-4" class="favorite-toggle" aria-label="Save Restaurant"><i class="fa-regular fa-heart"></i></label>
+                    </div>
+                    <div class="rest-details">
+                        <span class="cuisine-list">Szechuan • Dim Sums • Peking</span>
+                        <h3 class="restaurant-name">Lotus Blossom Chinese</h3>
+                        <div class="rest-stats-row">
+                            <span class="stat-badge stat-rating"><i class="fa-solid fa-award"></i> 4.4</span>
+                            <span class="stat-badge stat-time"><i class="fa-regular fa-clock"></i> 22 mins</span>
+                            <span class="stat-badge stat-distance"><i class="fa-solid fa-location-dot"></i> 1.5 km</span>
+                        </div>
+                        <div class="price-action-row">
+                            <span class="price-for-two">$40 for two</span>
+                            <div class="cart-action-mock">
+                                <input type="checkbox" id="cart-add-r4" class="cart-state-checkbox">
+                                <label for="cart-add-r4" class="btn-add-cart add-label">Add to Cart</label>
+                                <div class="quantity-control-card qty-label">
+                                    <label for="cart-add-r4" class="qty-btn">-</label>
+                                    <span>1</span>
+                                    <span class="qty-btn">+</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Restaurant Card 5 -->
+                <div class="restaurant-card">
+                    <input type="checkbox" id="fav-rest-5" class="fav-state-checkbox">
+                    <div class="rest-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1668236543090-82eba5ee5976?auto=format&fit=crop&w=400&q=80" alt="Saffron Indian Bistro">
+                        <div class="rest-discount-badge">10% OFF</div>
+                        <label for="fav-rest-5" class="favorite-toggle" aria-label="Save Restaurant"><i class="fa-regular fa-heart"></i></label>
+                    </div>
+                    <div class="rest-details">
+                        <span class="cuisine-list">South Indian • Organic Dosas</span>
+                        <h3 class="restaurant-name">Saffron Indian Bistro</h3>
+                        <div class="rest-stats-row">
+                            <span class="stat-badge stat-rating"><i class="fa-solid fa-award"></i> 4.7</span>
+                            <span class="stat-badge stat-time"><i class="fa-regular fa-clock"></i> 30 mins</span>
+                            <span class="stat-badge stat-distance"><i class="fa-solid fa-location-dot"></i> 3.2 km</span>
+                        </div>
+                        <div class="price-action-row">
+                            <span class="price-for-two">$35 for two</span>
+                            <div class="cart-action-mock">
+                                <input type="checkbox" id="cart-add-r5" class="cart-state-checkbox">
+                                <label for="cart-add-r5" class="btn-add-cart add-label">Add to Cart</label>
+                                <div class="quantity-control-card qty-label">
+                                    <label for="cart-add-r5" class="qty-btn">-</label>
+                                    <span>1</span>
+                                    <span class="qty-btn">+</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Restaurant Card 6 -->
+                <div class="restaurant-card">
+                    <input type="checkbox" id="fav-rest-6" class="fav-state-checkbox">
+                    <div class="rest-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=400&q=80" alt="Sweet Treat Confectionery">
+                        <div class="rest-discount-badge">BOGO Special</div>
+                        <label for="fav-rest-6" class="favorite-toggle" aria-label="Save Restaurant"><i class="fa-regular fa-heart"></i></label>
+                    </div>
+                    <div class="rest-details">
+                        <span class="cuisine-list">Desserts • Artisanal Bakery</span>
+                        <h3 class="restaurant-name">Sweet Treat Confectionery</h3>
+                        <div class="rest-stats-row">
+                            <span class="stat-badge stat-rating"><i class="fa-solid fa-award"></i> 4.8</span>
+                            <span class="stat-badge stat-time"><i class="fa-regular fa-clock"></i> 15 mins</span>
+                            <span class="stat-badge stat-distance"><i class="fa-solid fa-location-dot"></i> 0.5 km</span>
+                        </div>
+                        <div class="price-action-row">
+                            <span class="price-for-two">$25 for two</span>
+                            <div class="cart-action-mock">
+                                <input type="checkbox" id="cart-add-r6" class="cart-state-checkbox">
+                                <label for="cart-add-r6" class="btn-add-cart add-label">Add to Cart</label>
+                                <div class="quantity-control-card qty-label">
+                                    <label for="cart-add-r6" class="qty-btn">-</label>
+                                    <span>1</span>
+                                    <span class="qty-btn">+</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Restaurant Card 7 -->
+                <div class="restaurant-card">
+                    <input type="checkbox" id="fav-rest-7" class="fav-state-checkbox">
+                    <div class="rest-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=400&q=80" alt="Green Garden Salads">
+                        <div class="rest-discount-badge">Free Coldpress Juice</div>
+                        <label for="fav-rest-7" class="favorite-toggle" aria-label="Save Restaurant"><i class="fa-regular fa-heart"></i></label>
+                    </div>
+                    <div class="rest-details">
+                        <span class="cuisine-list">Healthy • Organic Salads</span>
+                        <h3 class="restaurant-name">Green Garden Salads</h3>
+                        <div class="rest-stats-row">
+                            <span class="stat-badge stat-rating"><i class="fa-solid fa-award"></i> 4.5</span>
+                            <span class="stat-badge stat-time"><i class="fa-regular fa-clock"></i> 20 mins</span>
+                            <span class="stat-badge stat-distance"><i class="fa-solid fa-location-dot"></i> 1.7 km</span>
+                        </div>
+                        <div class="price-action-row">
+                            <span class="price-for-two">$30 for two</span>
+                            <div class="cart-action-mock">
+                                <input type="checkbox" id="cart-add-r7" class="cart-state-checkbox">
+                                <label for="cart-add-r7" class="btn-add-cart add-label">Add to Cart</label>
+                                <div class="quantity-control-card qty-label">
+                                    <label for="cart-add-r7" class="qty-btn">-</label>
+                                    <span>1</span>
+                                    <span class="qty-btn">+</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Restaurant Card 8 -->
+                <div class="restaurant-card">
+                    <input type="checkbox" id="fav-rest-8" class="fav-state-checkbox">
+                    <div class="rest-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1557872943-16a5ac26437e?auto=format&fit=crop&w=400&q=80" alt="Noodle House Ramen">
+                        <div class="rest-discount-badge">25% OFF Combo</div>
+                        <label for="fav-rest-8" class="favorite-toggle" aria-label="Save Restaurant"><i class="fa-regular fa-heart"></i></label>
+                    </div>
+                    <div class="rest-details">
+                        <span class="cuisine-list">Japanese • Wagyu Ramen</span>
+                        <h3 class="restaurant-name">Noodle House Ramen</h3>
+                        <div class="rest-stats-row">
+                            <span class="stat-badge stat-rating"><i class="fa-solid fa-award"></i> 4.7</span>
+                            <span class="stat-badge stat-time"><i class="fa-regular fa-clock"></i> 28 mins</span>
+                            <span class="stat-badge stat-distance"><i class="fa-solid fa-location-dot"></i> 2.8 km</span>
+                        </div>
+                        <div class="price-action-row">
+                            <span class="price-for-two">$45 for two</span>
+                            <div class="cart-action-mock">
+                                <input type="checkbox" id="cart-add-r8" class="cart-state-checkbox">
+                                <label for="cart-add-r8" class="btn-add-cart add-label">Add to Cart</label>
+                                <div class="quantity-control-card qty-label">
+                                    <label for="cart-add-r8" class="qty-btn">-</label>
+                                    <span>1</span>
+                                    <span class="qty-btn">+</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Restaurant Card 9 -->
+                <div class="restaurant-card">
+                    <input type="checkbox" id="fav-rest-9" class="fav-state-checkbox">
+                    <div class="rest-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1551183053-bf91a1d81141?auto=format&fit=crop&w=400&q=80" alt="Bistro de Paris">
+                        <div class="rest-discount-badge">Free Macarons</div>
+                        <label for="fav-rest-9" class="favorite-toggle" aria-label="Save Restaurant"><i class="fa-regular fa-heart"></i></label>
+                    </div>
+                    <div class="rest-details">
+                        <span class="cuisine-list">French • Fine Truffles</span>
+                        <h3 class="restaurant-name">Bistro de Paris</h3>
+                        <div class="rest-stats-row">
+                            <span class="stat-badge stat-rating"><i class="fa-solid fa-award"></i> 4.9</span>
+                            <span class="stat-badge stat-time"><i class="fa-regular fa-clock"></i> 35 mins</span>
+                            <span class="stat-badge stat-distance"><i class="fa-solid fa-location-dot"></i> 4.1 km</span>
+                        </div>
+                        <div class="price-action-row">
+                            <span class="price-for-two">$80 for two</span>
+                            <div class="cart-action-mock">
+                                <input type="checkbox" id="cart-add-r9" class="cart-state-checkbox">
+                                <label for="cart-add-r9" class="btn-add-cart add-label">Add to Cart</label>
+                                <div class="quantity-control-card qty-label">
+                                    <label for="cart-add-r9" class="qty-btn">-</label>
+                                    <span>1</span>
+                                    <span class="qty-btn">+</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Restaurant Card 10 -->
+                <div class="restaurant-card">
+                    <input type="checkbox" id="fav-rest-10" class="fav-state-checkbox">
+                    <div class="rest-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=400&q=80" alt="Sushi Zen Bar">
+                        <div class="rest-discount-badge">Complimentary Sake</div>
+                        <label for="fav-rest-10" class="favorite-toggle" aria-label="Save Restaurant"><i class="fa-regular fa-heart"></i></label>
+                    </div>
+                    <div class="rest-details">
+                        <span class="cuisine-list">Japanese • Sashimi • Caviar</span>
+                        <h3 class="restaurant-name">Sushi Zen Bar</h3>
+                        <div class="rest-stats-row">
+                            <span class="stat-badge stat-rating"><i class="fa-solid fa-award"></i> 4.8</span>
+                            <span class="stat-badge stat-time"><i class="fa-regular fa-clock"></i> 24 mins</span>
+                            <span class="stat-badge stat-distance"><i class="fa-solid fa-location-dot"></i> 2.3 km</span>
+                        </div>
+                        <div class="price-action-row">
+                            <span class="price-for-two">$60 for two</span>
+                            <div class="cart-action-mock">
+                                <input type="checkbox" id="cart-add-r10" class="cart-state-checkbox">
+                                <label for="cart-add-r10" class="btn-add-cart add-label">Add to Cart</label>
+                                <div class="quantity-control-card qty-label">
+                                    <label for="cart-add-r10" class="qty-btn">-</label>
+                                    <span>1</span>
+                                    <span class="qty-btn">+</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Restaurant Card 11 -->
+                <div class="restaurant-card">
+                    <input type="checkbox" id="fav-rest-11" class="fav-state-checkbox">
+                    <div class="rest-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1565299585323-38d6b0865b47?auto=format&fit=crop&w=400&q=80" alt="Taco Fiesta Grill">
+                        <div class="rest-discount-badge">30% OFF</div>
+                        <label for="fav-rest-11" class="favorite-toggle" aria-label="Save Restaurant"><i class="fa-regular fa-heart"></i></label>
+                    </div>
+                    <div class="rest-details">
+                        <span class="cuisine-list">Mexican • Gourmet Carnitas</span>
+                        <h3 class="restaurant-name">Taco Fiesta Grill</h3>
+                        <div class="rest-stats-row">
+                            <span class="stat-badge stat-rating"><i class="fa-solid fa-award"></i> 4.5</span>
+                            <span class="stat-badge stat-time"><i class="fa-regular fa-clock"></i> 17 mins</span>
+                            <span class="stat-badge stat-distance"><i class="fa-solid fa-location-dot"></i> 1.1 km</span>
+                        </div>
+                        <div class="price-action-row">
+                            <span class="price-for-two">$30 for two</span>
+                            <div class="cart-action-mock">
+                                <input type="checkbox" id="cart-add-r11" class="cart-state-checkbox">
+                                <label for="cart-add-r11" class="btn-add-cart add-label">Add to Cart</label>
+                                <div class="quantity-control-card qty-label">
+                                    <label for="cart-add-r11" class="qty-btn">-</label>
+                                    <span>1</span>
+                                    <span class="qty-btn">+</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Restaurant Card 12 -->
+                <div class="restaurant-card">
+                    <input type="checkbox" id="fav-rest-12" class="fav-state-checkbox">
+                    <div class="rest-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1497534446932-c925b458314e?auto=format&fit=crop&w=400&q=80" alt="Liquid Lounge Cafe">
+                        <div class="rest-discount-badge">15% OFF Drinks</div>
+                        <label for="fav-rest-12" class="favorite-toggle" aria-label="Save Restaurant"><i class="fa-regular fa-heart"></i></label>
+                    </div>
+                    <div class="rest-details">
+                        <span class="cuisine-list">Drinks • Coldpress Smoothies</span>
+                        <h3 class="restaurant-name">Liquid Lounge Cafe</h3>
+                        <div class="rest-stats-row">
+                            <span class="stat-badge stat-rating"><i class="fa-solid fa-award"></i> 4.3</span>
+                            <span class="stat-badge stat-time"><i class="fa-regular fa-clock"></i> 15 mins</span>
+                            <span class="stat-badge stat-distance"><i class="fa-solid fa-location-dot"></i> 0.4 km</span>
+                        </div>
+                        <div class="price-action-row">
+                            <span class="price-for-two">$20 for two</span>
+                            <div class="cart-action-mock">
+                                <input type="checkbox" id="cart-add-r12" class="cart-state-checkbox">
+                                <label for="cart-add-r12" class="btn-add-cart add-label">Add to Cart</label>
+                                <div class="quantity-control-card qty-label">
+                                    <label for="cart-add-r12" class="qty-btn">-</label>
+                                    <span>1</span>
+                                    <span class="qty-btn">+</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+      6. SPECIAL OFFERS (Dark Metallic Cards)
+    =========================================== -->
+    <section class="offers-section section-padding" id="offers">
+        <div class="offers-bg-glow"></div>
+        <div class="container">
+            <div class="section-header">
+                <div>
+                    <span class="section-tagline">EXQUISITE OFFERS</span>
+                    <h2 class="section-title">Privileged pricing values</h2>
+                </div>
+            </div>
+
+            <!-- Offers Grid -->
+            <div class="offers-grid">
+                <!-- Offer 1 -->
+                <div class="offer-card glass">
+                    <div class="offer-badge bg-gradient-copper">50% OFF</div>
+                    <div class="offer-icon"><i class="fa-solid fa-wallet"></i></div>
+                    <h3>First Order Special</h3>
+                    <p>Enjoy a premium 50% discount on your first order. Max discount up to $15.</p>
+                    <div class="promo-code-box">
+                        <span>Code:</span>
+                        <code class="promo-code">WELCOME50</code>
+                    </div>
+                </div>
+
+                <!-- Offer 2 -->
+                <div class="offer-card glass">
+                    <div class="offer-badge bg-gradient-purple">COMPLIMENTARY</div>
+                    <div class="offer-icon"><i class="fa-solid fa-truck-ramp-box"></i></div>
+                    <h3>Free Delivery</h3>
+                    <p>Relish complimentary shipping from premium selected kitchens in your locality today.</p>
+                    <div class="promo-code-box">
+                        <span>Code:</span>
+                        <code class="promo-code">FREESHIP</code>
+                    </div>
+                </div>
+
+                <!-- Offer 3 -->
+                <div class="offer-card glass">
+                    <div class="offer-badge bg-gradient-gold">BOGO</div>
+                    <div class="offer-icon"><i class="fa-solid fa-utensils"></i></div>
+                    <h3>Buy 1 Get 1 Free</h3>
+                    <p>Order any gourmet burger or artisan pizza and receive a second one complimentary.</p>
+                    <div class="promo-code-box">
+                        <span>Code:</span>
+                        <code class="promo-code">DOUBLEUP</code>
+                    </div>
+                </div>
+
+                <!-- Offer 4 -->
+                <div class="offer-card glass">
+                    <div class="offer-badge bg-gradient-green">30% OFF</div>
+                    <div class="offer-icon"><i class="fa-solid fa-champagne-glasses"></i></div>
+                    <h3>Weekend Feast</h3>
+                    <p>Save 30% on family banquet bundles and chef specials during weekends.</p>
+                    <div class="promo-code-box">
+                        <span>Code:</span>
+                        <code class="promo-code">WEEKEND30</code>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+      7. WHY CHOOSE US (Gourmet differences)
+    =========================================== -->
+    <section class="why-choose-section section-padding" id="why-choose-us">
+        <div class="container">
+            <div class="section-header text-center">
+                <span class="section-tagline">THE CULINARY STANDARD</span>
+                <h2 class="section-title">Why food connoisseurs trust us</h2>
+                <p class="section-subtitle">We elevate food logistics into a premium dining service, matching Michelin quality prep with temperature-precise delivery.</p>
+            </div>
+
+            <!-- Features Grid -->
+            <div class="features-grid">
+                <!-- Feature 1 -->
+                <div class="feature-card">
+                    <div class="feature-icon-wrapper bg-soft-orange">
+                        <i class="fa-solid fa-gauge-high"></i>
+                    </div>
+                    <h3>Super Fast Delivery</h3>
+                    <p>Our insulated logistics fleet guarantees meals reach you within 20 minutes of leaving the kitchen burner.</p>
+                </div>
+
+                <!-- Feature 2 -->
+                <div class="feature-card">
+                    <div class="feature-icon-wrapper bg-soft-purple">
+                        <i class="fa-solid fa-map-location-dot"></i>
+                    </div>
+                    <h3>Live GPS Tracking</h3>
+                    <p>Trace the route of your courier in real-time on our high-fidelity layout maps.</p>
+                </div>
+
+                <!-- Feature 3 -->
+                <div class="feature-card">
+                    <div class="feature-icon-wrapper bg-soft-yellow">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+                    <h3>Secure Checkout</h3>
+                    <p>Your payment credentials are fully secure with premium SSL encrypted gateways.</p>
+                </div>
+
+                <!-- Feature 4 -->
+                <div class="feature-card">
+                    <div class="feature-icon-wrapper bg-soft-green">
+                        <i class="fa-solid fa-medal"></i>
+                    </div>
+                    <h3>Best Restaurants Only</h3>
+                    <p>We only collaborate with kitchens maintaining high hygiene ratings and chef credentials.</p>
+                </div>
+
+                <!-- Feature 5 -->
+                <div class="feature-card">
+                    <div class="feature-icon-wrapper bg-soft-blue">
+                        <i class="fa-solid fa-headset"></i>
+                    </div>
+                    <h3>24/7 Concierge Support</h3>
+                    <p>A dedicated support desk is active around the clock to assist you with order adjustments.</p>
+                </div>
+
+                <!-- Feature 6 -->
+                <div class="feature-card">
+                    <div class="feature-icon-wrapper bg-soft-red">
+                        <i class="fa-solid fa-seedling"></i>
+                    </div>
+                    <h3>Eco-Friendly Packaging</h3>
+                    <p>All meals are delivered in eco-friendly, biodegradable containers without compromising insulation.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+      8. FOOD GALLERY (Pinterest Masonry)
+    =========================================== -->
+    <section class="gallery-section section-padding" id="gallery">
+        <div class="container">
+            <div class="section-header text-center">
+                <span class="section-tagline">VISUAL INDULGENCE</span>
+                <h2 class="section-title">Gastronomic Artistry</h2>
+                <p class="section-subtitle">A visual tour of select chef creations available for delivery today.</p>
+            </div>
+
+            <!-- Pinterest Style Masonry -->
+            <div class="gallery-masonry">
+                <!-- Item 1 -->
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=400&h=500&q=80" alt="Artisan Pizza">
+                    <div class="gallery-overlay-card">
+                        <span>Pizzas</span>
+                        <h4>Artisan Margherita</h4>
+                    </div>
+                </div>
+
+                <!-- Item 2 -->
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=400&h=300&q=80" alt="Wagyu Burger">
+                    <div class="gallery-overlay-card">
+                        <span>Burgers</span>
+                        <h4>Smoked Beef Burger</h4>
+                    </div>
+                </div>
+
+                <!-- Item 3 -->
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=400&h=600&q=80" alt="Imperial Biryani">
+                    <div class="gallery-overlay-card">
+                        <span>Biryani</span>
+                        <h4>Imperial Dum Biryani</h4>
+                    </div>
+                </div>
+
+                <!-- Item 4 -->
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=400&h=400&q=80" alt="Gourmet Salad">
+                    <div class="gallery-overlay-card">
+                        <span>Salads</span>
+                        <h4>Avocado Quinoa Bowl</h4>
+                    </div>
+                </div>
+
+                <!-- Item 5 -->
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=400&h=520&q=80" alt="Lava Cake">
+                    <div class="gallery-overlay-card">
+                        <span>Desserts</span>
+                        <h4>Fudge Lava Cake</h4>
+                    </div>
+                </div>
+
+                <!-- Item 6 -->
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&w=400&h=350&q=80" alt="Summer Cooler">
+                    <div class="gallery-overlay-card">
+                        <span>Drinks</span>
+                        <h4>Berries Cooler</h4>
+                    </div>
+                </div>
+
+                <!-- Item 7 -->
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=400&h=450&q=80" alt="Gourmet Tacos">
+                    <div class="gallery-overlay-card">
+                        <span>Street Food</span>
+                        <h4>Cilantro Pork Tacos</h4>
+                    </div>
+                </div>
+
+                <!-- Item 8 -->
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1551183053-bf91a1d81141?auto=format&fit=crop&w=400&h=300&q=80" alt="Penne Pasta">
+                    <div class="gallery-overlay-card">
+                        <span>Pasta</span>
+                        <h4>Truffle Penne Pasta</h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+      9. CUSTOMER TESTIMONIALS (Pure CSS Radio Carousel)
+    =========================================== -->
+    <section class="testimonials-section section-padding">
+        <div class="container">
+            <div class="section-header text-center">
+                <span class="section-tagline">COMMUNITY OPINIONS</span>
+                <h2 class="section-title">Gastronome Reviews</h2>
+            </div>
+
+            <!-- Slide Selectors (Invisible radios) -->
+            <input type="radio" name="testimonial-slide" id="t-slide-1" class="t-radio" checked>
+            <input type="radio" name="testimonial-slide" id="t-slide-2" class="t-radio">
+            <input type="radio" name="testimonial-slide" id="t-slide-3" class="t-radio">
+
+            <div class="testimonials-carousel-wrapper">
+                <div class="testimonials-carousel">
+                    <!-- Slide 1 -->
+                    <div class="testimonial-slide slide-1">
+                        <div class="testimonial-card glass">
+                            <div class="client-quote"><i class="fa-solid fa-quote-left"></i></div>
+                            <p class="review-text">"GourmetGlide has transformed dinner parties at home. The meals from Bistro de Paris arrive beautifully plated in insulated cases. The delivery speeds are unmatched."</p>
+                            <div class="client-profile-row">
+                                <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80" alt="Sophia Mitchell" class="client-avatar">
+                                <div class="client-meta">
+                                    <h4>Sophia Mitchell</h4>
+                                    <span class="client-role">Connoisseur</span>
+                                </div>
+                                <div class="client-rating">
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Slide 2 -->
+                    <div class="testimonial-slide slide-2">
+                        <div class="testimonial-card glass">
+                            <div class="client-quote"><i class="fa-solid fa-quote-left"></i></div>
+                            <p class="review-text">"The pure CSS layout is amazingly fast, loading menus instantly without scripts. Adding sushi platters to the cart sidebar is simple, and the design looks extremely high-end."</p>
+                            <div class="client-profile-row">
+                                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=150&q=80" alt="Liam Henderson" class="client-avatar">
+                                <div class="client-meta">
+                                    <h4>Liam Henderson</h4>
+                                    <span class="client-role">Sommelier</span>
+                                </div>
+                                <div class="client-rating">
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star-half-stroke"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Slide 3 -->
+                    <div class="testimonial-slide slide-3">
+                        <div class="testimonial-card glass">
+                            <div class="client-quote"><i class="fa-solid fa-quote-left"></i></div>
+                            <p class="review-text">"Excellent support desk. Had a minor address change, and they updated the courier route within minutes. The presentation of the dishes remains perfect."</p>
+                            <div class="client-profile-row">
+                                <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=150&q=80" alt="Isabella Silva" class="client-avatar">
+                                <div class="client-meta">
+                                    <h4>Isabella Silva</h4>
+                                    <span class="client-role">Food Writer</span>
+                                </div>
+                                <div class="client-rating">
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Carousel Controls (Connecting labels to radios) -->
+                <div class="carousel-dots">
+                    <label for="t-slide-1" class="dot dot-1"></label>
+                    <label for="t-slide-2" class="dot dot-2"></label>
+                    <label for="t-slide-3" class="dot dot-3"></label>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+      10. HOW IT WORKS (Timeline design)
+    =========================================== -->
+    <section class="how-it-works-section section-padding">
+        <div class="container">
+            <div class="section-header text-center">
+                <span class="section-tagline">ORDER CONCIERGE</span>
+                <h2 class="section-title">The Gourmet Journey</h2>
+            </div>
+
+            <!-- Steps Timeline -->
+            <div class="timeline-wrapper">
+                <div class="timeline-line"></div>
+                
+                <div class="timeline-grid">
+                    <!-- Step 1 -->
+                    <div class="timeline-step">
+                        <div class="step-icon-wrapper">
+                            <i class="fa-solid fa-mobile-screen"></i>
+                            <div class="step-number">1</div>
+                        </div>
+                        <h3>Choose Curation</h3>
+                        <p>Browse through handpicked menus from nearby Michelin-starred partners and local culinary artisans.</p>
+                    </div>
+
+                    <!-- Step 2 -->
+                    <div class="timeline-step">
+                        <div class="step-icon-wrapper">
+                            <i class="fa-solid fa-crown"></i>
+                            <div class="step-number">2</div>
+                        </div>
+                        <h3>Order Processed</h3>
+                        <p>Our partner kitchens initiate meal preparation under strict gourmet quality protocols.</p>
+                    </div>
+
+                    <!-- Step 3 -->
+                    <div class="timeline-step">
+                        <div class="step-icon-wrapper">
+                            <i class="fa-solid fa-truck-ramp-box"></i>
+                            <div class="step-number">3</div>
+                        </div>
+                        <h3>Thermal Delivery</h3>
+                        <p>Our dedicated rider brings the meal in custom thermal insulation bags directly to your table.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+      11. MOBILE APP SECTION (Glass Mockup)
+    =========================================== -->
+    <section class="mobile-app-section section-padding" id="mobile-app">
+        <div class="container">
+            <div class="app-layout-grid">
+                <!-- App Text Copy -->
+                <div class="app-content-col">
+                    <span class="section-tagline">GOURMET APP EXPERIENCE</span>
+                    <h2 class="section-title">Luxury dining in your pocket</h2>
+                    <p class="section-subtitle">Download the official GourmetGlide application on iOS or Android to access priority courier assignments, exclusive master chef partnerships, and pre-booking options.</p>
+                    
+                    <ul class="app-features-list">
+                        <li><i class="fa-solid fa-circle-check"></i> Concierge service with priority delivery</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Live courier map routing updates</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Premium digital card checkout options</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Chef pre-booking menus</li>
+                    </ul>
+
+                    <div class="app-store-buttons">
+                        <a href="#" class="store-btn glass" onclick="event.preventDefault()">
+                            <i class="fa-brands fa-apple"></i>
+                            <div class="btn-lbl">
+                                <span>Download on the</span>
+                                <strong>App Store</strong>
+                            </div>
+                        </a>
+                        <a href="#" class="store-btn glass" onclick="event.preventDefault()">
+                            <i class="fa-brands fa-google-play"></i>
+                            <div class="btn-lbl">
+                                <span>Get it on</span>
+                                <strong>Google Play</strong>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Pure CSS Mobile Phone Mockup -->
+                <div class="app-mockup-col">
+                    <div class="phone-mockup-outer">
+                        <div class="phone-speaker"></div>
+                        <div class="phone-camera"></div>
+                        <div class="phone-screen glass">
+                            <!-- Mock App Header -->
+                            <div class="mock-app-header">
+                                <div class="mock-location">
+                                    <i class="fa-solid fa-location-dot"></i>
+                                    <span>Fifth Ave, NY</span>
+                                </div>
+                                <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=50&q=80" alt="User Avatar" class="mock-user">
+                            </div>
+                            <!-- Mock Search -->
+                            <div class="mock-search glass">
+                                <i class="fa-solid fa-magnifying-glass"></i>
+                                <span>Search caviar, truffles...</span>
+                            </div>
+                            <!-- Mock Promo -->
+                            <div class="mock-special-card">
+                                <span>EXCLUSIVE CHEF SPECIAL</span>
+                                <h4>Truffle Risotto Platter</h4>
+                                <div class="mock-btn-claim">Pre-Order</div>
+                            </div>
+                            <!-- Mock Row -->
+                            <div class="mock-section-title">Imperial Kitchens</div>
+                            <div class="mock-restaurant-item glass">
+                                <img src="https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=60&q=80" alt="Sushi Roll">
+                                <div class="mock-rest-info">
+                                    <h5>Sushi Zen Bar</h5>
+                                    <span>🍣 Caviar • ⭐ 4.8</span>
+                                </div>
+                                <div class="mock-arrow"><i class="fa-solid fa-chevron-right"></i></div>
+                            </div>
+                            <div class="phone-home-indicator"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+      12. FAQ SECTION (Pure CSS Details Accordion)
+    =========================================== -->
+    <section class="faq-section section-padding">
+        <div class="container">
+            <div class="section-header text-center">
+                <span class="section-tagline">GOT QUESTIONS?</span>
+                <h2 class="section-title">Frequently Asked Questions</h2>
+            </div>
+
+            <!-- Accordion List (Using details tag) -->
+            <div class="faq-accordion-container">
+                <!-- FAQ Item 1 -->
+                <details class="faq-item glass">
+                    <summary class="faq-question">
+                        <span>How do I place an order on GourmetGlide?</span>
+                        <span class="faq-toggle-icon"><i class="fa-solid fa-plus"></i></span>
+                    </summary>
+                    <div class="faq-answer">
+                        <p>Simply choose your delivery location on the home screen, select a featured partner kitchen, add items to your shopping cart, and checkout using your credit card or digital wallet. The order is automatically forwarded to the kitchen.</p>
+                    </div>
+                </details>
+
+                <!-- FAQ Item 2 -->
+                <details class="faq-item glass">
+                    <summary class="faq-question">
+                        <span>How long does delivery take?</span>
+                        <span class="faq-toggle-icon"><i class="fa-solid fa-plus"></i></span>
+                    </summary>
+                    <div class="faq-answer">
+                        <p>Our average delivery takes between 20 to 30 minutes. Dishes are prepared and immediately placed in thermal insulated containers carried by dedicated gourmet couriers to maintain optimal temperatures.</p>
+                    </div>
+                </details>
+
+                <!-- FAQ Item 3 -->
+                <details class="faq-item glass">
+                    <summary class="faq-question">
+                        <span>What payment methods are accepted?</span>
+                        <span class="faq-toggle-icon"><i class="fa-solid fa-plus"></i></span>
+                    </summary>
+                    <div class="faq-answer">
+                        <p>We support secure online checkouts with Apple Pay, Google Pay, Visa, MasterCard, and American Express cards. All transaction details are processed through encrypted 256-bit SSL portals.</p>
+                    </div>
+                </details>
+
+                <!-- FAQ Item 4 -->
+                <details class="faq-item glass">
+                    <summary class="faq-question">
+                        <span>Can I cancel an order once placed?</span>
+                        <span class="faq-toggle-icon"><i class="fa-solid fa-plus"></i></span>
+                    </summary>
+                    <div class="faq-answer">
+                        <p>Orders can only be cancelled within 2 minutes of checkout. Once the chef accepts the order and starts meal preparation, cancellations are no longer possible to avoid premium food waste.</p>
+                    </div>
+                </details>
+
+                <!-- FAQ Item 5 -->
+                <details class="faq-item glass">
+                    <summary class="faq-question">
+                        <span>How do refunds work on cancelled orders?</span>
+                        <span class="faq-toggle-icon"><i class="fa-solid fa-plus"></i></span>
+                    </summary>
+                    <div class="faq-answer">
+                        <p>If an order is cancelled successfully within the permitted window, the checkout amount is refunded to your card automatically. Refunds generally reflect on your card balance within 2 to 5 business days.</p>
+                    </div>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+      13. CONTACT SECTION
+    =========================================== -->
+    <section class="contact-section section-padding" id="contact">
+        <div class="container">
+            <div class="section-header text-center">
+                <span class="section-tagline">STAY IN TOUCH</span>
+                <h2 class="section-title">Support & Partnerships</h2>
+            </div>
+
+            <div class="contact-grid">
+                <!-- Info Cards Column -->
+                <div class="contact-info-col">
+                    <!-- Card 1: Phone -->
+                    <div class="info-card glass">
+                        <div class="info-icon"><i class="fa-solid fa-phone-volume"></i></div>
+                        <div class="info-content">
+                            <h4>Concierge Desk</h4>
+                            <p>+1 (800) 555-4099</p>
+                            <span>Active 24 hours daily</span>
+                        </div>
+                    </div>
+
+                    <!-- Card 2: Email -->
+                    <div class="info-card glass">
+                        <div class="info-icon"><i class="fa-solid fa-envelope-open-text"></i></div>
+                        <div class="info-content">
+                            <h4>Partnership Inquiries</h4>
+                            <p>concierge@gourmetglide.com</p>
+                            <span>Expect replies within 1 hour</span>
+                        </div>
+                    </div>
+
+                    <!-- Card 3: Address -->
+                    <div class="info-card glass">
+                        <div class="info-icon"><i class="fa-solid fa-map-location"></i></div>
+                        <div class="info-content">
+                            <h4>Gourmet HQ</h4>
+                            <p>75 Fifth Avenue, Penthouse Level</p>
+                            <span>New York, NY 10011</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Form Column -->
+                <div class="contact-form-col glass">
+                    <h3>Inquire with our team</h3>
+                    <!-- HTML5 native validation -->
+                    <form action="#" method="POST" onsubmit="event.preventDefault(); alert('Message Sent Successfully (Simulated)!')">
+                        <div class="form-row-2">
+                            <div class="form-group">
+                                <label for="contact-name">Full Name</label>
+                                <input type="text" id="contact-name" placeholder="John Doe" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="contact-email">Email Address</label>
+                                <input type="email" id="contact-email" placeholder="john@example.com" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="contact-subject">Inquiry Subject</label>
+                            <input type="text" id="contact-subject" placeholder="Chef collaboration, support request..." required>
+                        </div>
+                        <div class="form-group">
+                            <label for="contact-message">Inquiry Details</label>
+                            <textarea id="contact-message" rows="5" placeholder="Please type your message..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-block btn-submit">
+                            <span>Send Message</span> <i class="fa-solid fa-paper-plane"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+      14. FOOTER (Aesthetic Dark Metallic)
+    =========================================== -->
+    <footer class="footer">
+        <!-- Newsletter Overlay Banner -->
+        <div class="newsletter-banner container glass">
+            <div class="newsletter-flex">
+                <div class="newsletter-text">
+                    <h3>Subscribe to Gourmet Updates</h3>
+                    <p>Register to receive priority invitations, custom chef recipes, and premium tasting invitations.</p>
+                </div>
+                <form class="newsletter-form" action="#" method="POST" onsubmit="event.preventDefault(); alert('Subscribed successfully!')">
+                    <input type="email" placeholder="Enter email address..." required>
+                    <button type="submit" class="btn btn-primary">Subscribe</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="footer-main container">
+            <div class="footer-grid">
+                <!-- Branding Col -->
+                <div class="footer-col branding-col">
+                    <a href="#" class="logo">
+                        <div class="logo-wrapper">
+                            <i class="fa-solid fa-plate-wheat logo-icon"></i>
+                        </div>
+                        <span class="logo-text">Gourmet<span>Glide</span></span>
+                    </a>
+                    <p class="footer-desc">Redefining gourmet delivery. Matching master kitchen creations with speed-precise, insulated delivery vectors.</p>
+                    <div class="social-icons">
+                        <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fa-brands fa-twitter"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+
+                <!-- Col 2: Company -->
+                <div class="footer-col">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="#why-choose-us">About Us</a></li>
+                        <li><a href="#why-choose-us">Kitchen Partners</a></li>
+                        <li><a href="#why-choose-us">Press Kit</a></li>
+                        <li><a href="#contact">Contact Support</a></li>
+                    </ul>
+                </div>
+
+                <!-- Col 3: Quick Links -->
+                <div class="footer-col">
+                    <h4>Curation</h4>
+                    <ul>
+                        <li><a href="#categories">Food Categories</a></li>
+                        <li><a href="#restaurants">Partner Kitchens</a></li>
+                        <li><a href="#offers">Special Offers</a></li>
+                        <li><a href="#gallery">Food Gallery</a></li>
+                    </ul>
+                </div>
+
+                <!-- Col 4: Legal -->
+                <div class="footer-col">
+                    <h4>Legal Links</h4>
+                    <ul>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms & Conditions</a></li>
+                        <li><a href="#">Refund Policy</a></li>
+                        <li><a href="#">Security Protocols</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Copyright Row -->
+        <div class="footer-bottom">
+            <div class="container footer-bottom-flex">
+                <p>&copy; 2026 GourmetGlide Inc. All rights reserved. Pure Luxury HTML/CSS Curation.</p>
+                <div class="footer-payment-icons">
+                    <i class="fa-brands fa-cc-visa"></i>
+                    <i class="fa-brands fa-cc-mastercard"></i>
+                    <i class="fa-brands fa-cc-apple-pay"></i>
+                    <i class="fa-brands fa-cc-stripe"></i>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==========================================
+      15. SLIDE-OUT CART SIDEBAR & OVERLAYS (Pure CSS toggles)
+    =========================================== -->
+    <!-- Cart Sidebar Overlay (Closes sidebar on click) -->
+    <label for="cart-toggle-checkbox" class="cart-sidebar-overlay"></label>
+    
+    <!-- Cart Sidebar Drawer -->
+    <div class="cart-sidebar">
+        <!-- Sidebar Header -->
+        <div class="cart-header">
+            <h3>Your Gourmet Bag (2)</h3>
+            <label for="cart-toggle-checkbox" class="close-cart-btn" aria-label="Close cart"><i class="fa-solid fa-xmark"></i></label>
+        </div>
+
+        <!-- Sidebar Content -->
+        <div class="cart-body">
+            <!-- Simulated Cart Items List -->
+            <div class="cart-items-list">
+                <!-- Item 1 -->
+                <div class="cart-item">
+                    <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=150&q=80" alt="Artisan Pizza">
+                    <div class="cart-item-info">
+                        <h4 class="cart-item-name">Artisan Pepperoni Pizza</h4>
+                        <span class="cart-item-price">$12.99</span>
+                    </div>
+                    <div class="cart-item-controls">
+                        <span class="btn-remove-item"><i class="fa-regular fa-trash-can"></i></span>
+                        <div class="quantity-control-cart">
+                            <span class="qty-btn">-</span>
+                            <span>1</span>
+                            <span class="qty-btn">+</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 2 -->
+                <div class="cart-item">
+                    <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=150&q=80" alt="Wagyu Burger">
+                    <div class="cart-item-info">
+                        <h4 class="cart-item-name">Smoked Bacon Cheeseburger</h4>
+                        <span class="cart-item-price">$9.49</span>
+                    </div>
+                    <div class="cart-item-controls">
+                        <span class="btn-remove-item"><i class="fa-regular fa-trash-can"></i></span>
+                        <div class="quantity-control-cart">
+                            <span class="qty-btn">-</span>
+                            <span>1</span>
+                            <span class="qty-btn">+</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sidebar Footer -->
+        <div class="cart-footer">
+            <div class="cart-summary-row">
+                <span>Subtotal</span>
+                <span>$22.48</span>
+            </div>
+            <div class="cart-summary-row">
+                <span>Delivery Charge</span>
+                <span>$2.99</span>
+            </div>
+            <div class="cart-summary-row">
+                <span>Tax & Service Fee (8%)</span>
+                <span>$1.80</span>
+            </div>
+            <div class="cart-divider"></div>
+            <div class="cart-summary-row grand-total-row">
+                <span>Grand Total</span>
+                <span>$27.27</span>
+            </div>
+
+            <!-- CSS Checkbox resets/closes cart and simulates checkout -->
+            <label for="cart-toggle-checkbox" class="btn btn-primary btn-block checkout-btn" onclick="alert('Order Placed Successfully (Simulated)!')">
+                <span>Place Gourmet Order</span> <i class="fa-solid fa-arrow-right-long"></i>
+            </label>
+        </div>
+    </div>
+
+    <!-- Auth Modal Backdrop (Closes on click) -->
+    <label for="auth-toggle-checkbox" class="auth-modal-overlay"></label>
+    
+    <!-- Auth Popup Modal -->
+    <div class="auth-modal">
+        <label for="auth-toggle-checkbox" class="auth-close-btn"><i class="fa-solid fa-xmark"></i></label>
+        
+        <div class="auth-modal-content">
+            <!-- Header for Login Mode -->
+            <div class="auth-header-login">
+                <i class="fa-solid fa-hotel auth-logo-icon"></i>
+                <h3>Welcome Back</h3>
+                <p>Login to track gourmet deliveries and review chef catalogs.</p>
+            </div>
+            <!-- Header for Signup Mode -->
+            <div class="auth-header-signup">
+                <i class="fa-solid fa-crown auth-logo-icon"></i>
+                <h3>Join GourmetGlide</h3>
+                <p>Create an account to access custom Michelin kitchen catalogs.</p>
+            </div>
+
+            <!-- Form -->
+            <form action="#" method="POST" onsubmit="event.preventDefault(); alert('Session Registered (Simulated)!')">
+                <div class="form-group">
+                    <label for="auth-email">Email Address</label>
+                    <input type="email" id="auth-email" placeholder="name@example.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="auth-password">Password</label>
+                    <input type="password" id="auth-password" placeholder="••••••••" required>
+                </div>
+                
+                <!-- Display changes based on auth-mode-checkbox state -->
+                <button type="submit" class="btn btn-primary btn-block auth-submit-btn">Continue</button>
+            </form>
+
+            <div class="auth-switch">
+                <!-- Toggle switches label link for auth-mode-checkbox checkbox -->
+                <label for="auth-mode-checkbox" class="auth-switch-label-to-signup">Don't have an account? <span>Sign Up</span></label>
+                <label for="auth-mode-checkbox" class="auth-switch-label-to-login">Already have an account? <span>Log In</span></label>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
